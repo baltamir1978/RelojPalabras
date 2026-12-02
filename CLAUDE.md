@@ -133,6 +133,16 @@ AliExpress porque va enchufada siempre y allí puede haber copias de Mean Well.
   día de la basura con el color del contenedor, el estado de ánimo, cumpleaños o Navidad, y el
   wifi caído.
 
+- **Propuesta concreta (2-dic-2026)**, la que más le gusta a Bruno: el tiempo y la luna. La
+  matriz se queda tal cual, con sus espacios, y se añade **una fila de 11 iconos debajo**: sol,
+  sol y nubes, nubes, lluvia, tormenta, nieve y niebla, más 4 fases de la luna. Imagen en
+  `docs/iconos-propuesta.png` (`herramientas/iconos.py`; los iconos del tiempo son de muestra).
+  Queda cuadrado (417 × 416 mm), con 242 LEDs (cabe en un rollo de 300). Un icono del tiempo
+  encendido, con el color según la temperatura (Open-Meteo, ubicación en la configuración del
+  reloj, nunca en GitHub); la fase de la luna se calcula con la fecha. Límites: un color por
+  casilla, iconos gruesos y sencillos de unos 22–25 mm. Pendiente: fila o columna, y los 11 iconos
+  (¿viento en vez de niebla? ¿3 lunas y un termómetro?).
+
 ## Siguientes pasos
 
 1. **Comprar la tira y medirla antes de diseñar**: separación real entre LEDs, ancho (10 o 12 mm,

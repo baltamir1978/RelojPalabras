@@ -62,6 +62,12 @@ M E D I A C U A R T O      MEDIA · CUARTO
 - Se descartaron: A (letras blancas sobre negro) y C (letras caladas con papel vegetal).
 
 **Despiece: 8 piezas, todas impresas** (cama de la A1: 256 × 256 mm)
+- **Colores (2-dic-2026): por fuera todo blanco.** A Bruno el negro le parecía «muchísimo»: la
+  cara, los cantos (pared exterior y borde de 25 mm) y la trasera, en blanco; el **negro sólo en
+  las paredes interiores** entre casillas, porque el PLA blanco de 1,2 mm deja pasar la luz a la
+  casilla de al lado. La trasera blanca refleja más luz dentro de la casilla. Comprobar con la
+  muestra que la luz no atraviesa la trasera y hace halo en la pared; si lo hace, 2 capas negras
+  por dentro (por fuera sigue blanca).
 - **Despiece en molinillo** (propuesto el 2-dic-2026, tras decir Bruno que no hace falta ceñirse a
   4 piezas rectas y que pueden ser «estilo tetris»): el frente en 4 piezas, rectángulos de 6 × 5 y
   5 × 6 casillas que giran alrededor de la casilla central (que se queda la pieza A). Ninguna junta
@@ -128,8 +134,9 @@ M E D I A C U A R T O      MEDIA · CUARTO
 Assistant. Conectarlo después a Home Assistant en `plex` es añadir `api:`, sin cambiar nada más.
 La lógica tiene que coincidir con `herramientas/frases.py`.
 
-**Filamento** (aproximado): algo menos de 1 kg de PLA mate negro, unos 150 g de blanco y un
-poco de natural.
+**Filamento** (aproximado, con cantos y trasera en blanco): unos 650 g de PLA mate blanco,
+unos 250 g de negro (paredes interiores) y un poco de natural. Pegamento para PLA (cianoacrilato
+en gel o epoxi) para pasadores y juntas.
 
 ## Compra
 

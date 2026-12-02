@@ -1,7 +1,7 @@
 # Lista de la compra
 
 Precios vistos el 2-dic-2026 (en AliExpress, el «desde»: según la variante elegida puede cambiar).
-El filamento (PLA mate negro, blanco y natural) ya lo tiene Bruno.
+El filamento ya lo tiene Bruno: unos 650 g de PLA mate blanco, 250 g de negro y un poco de natural. Falta, si no hay en casa, pegamento para PLA (cianoacrilato en gel o epoxi).
 
 ## AliExpress
 

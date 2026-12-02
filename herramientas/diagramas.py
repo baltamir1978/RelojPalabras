@@ -297,7 +297,7 @@ def corte():
         s.rect(xp, yr + (fondo - 3) * k, 1.2 * k, 3 * k, fill="none", stroke="#999", sw=1,
                dash="4,3")
     yt = yr + fondo * k
-    s.rect(x0 - 40, yt, w + 80, 3 * k, fill="#555", stroke=NEGRO, sw=1)
+    s.rect(x0 - 40, yt, w + 80, 3 * k, fill="#f4f4f4", stroke=NEGRO, sw=1.5)
     s.rect(x0 - 20, yt - 0.6 * k, w + 40, 1.4 * k, fill="#f7f7f7", stroke=NEGRO, sw=1)
     for c in range(celdas):
         for j in (0.25, 0.75):
@@ -308,7 +308,7 @@ def corte():
                 s.line([(xl, yt - 2.4 * k), (xl + a, yt - 9 * k)], "#e8b400", 1.5, dash="3,4")
     for xp in (x0 - 30, x0 + w + 10):
         s.add(f"<path d='M{xp},{yt} l0,{-2.6 * k} l{20 if xp < x0 else -20},0' fill='none' "
-              f"stroke='#555' stroke-width='5'/>")
+              f"stroke='#bbb' stroke-width='5'/>")
 
     xr = x0 + w + 110
 
@@ -321,10 +321,10 @@ def corte():
            "cara vista: 2–4 capas de PLA blanco (0,4–0,6 mm), seguida en toda la cara")
     rotulo(y_frente + 1.5 * capa, y_frente + 20,
            "detrás: PLA negro alrededor de la letra y PLA natural dentro (~0,6 mm)")
-    rotulo(yr + 9 * k, yr + 9 * k, "rejilla de PLA negro: paredes de 1,2 mm, ~22 mm de fondo")
+    rotulo(yr + 9 * k, yr + 9 * k, "paredes interiores en NEGRO (1,2 mm, ~22 mm): que la luz no pase a la de al lado")
     rotulo(yt - 1.4 * k, yt - 40, "LEDs (2 por celda) mirando al frente, tira dentro de un canal")
     rotulo(yt - 1.4 * k, yt - 5, "pestañas impresas que sujetan la tira", x_obj=x0 + w + 10)
-    rotulo(yt + 1.5 * k, yt + 30, "trasera impresa, ~3 mm, con canal de 0,5–1 mm")
+    rotulo(yt + 1.5 * k, yt + 30, "trasera impresa en BLANCO, ~3 mm, con canal de 0,5–1 mm")
     s.text(x0 + PASO * k * 0.5, yr + 8 * k, "celda", size=14, anchor="middle", fill="#666")
     s.text(x0 + PASO * k * 0.5, y_frente + 2 * capa + 22, "letra", size=13, anchor="middle",
            fill="#9a7a2a")
@@ -339,7 +339,8 @@ def corte():
            "alto) deja pasar la tira por debajo de la rejilla.", size=15)
     s.text(40, 506, "El grosor de la capa blanca, la altura de la letra y el fondo de la rejilla "
            "se deciden con la muestra de 3 × 3 celdas.", size=15)
-    s.text(40, 534, "Fondo total del reloj: unos 30 mm.", size=15, weight="bold")
+    s.text(40, 534, "Fondo total del reloj: unos 30 mm. Por fuera todo blanco (cara, cantos y "
+           "trasera); el negro sólo en las paredes interiores.", size=15, weight="bold")
     s.save("4-corte")
 
 

@@ -73,7 +73,11 @@ M E D I A C U A R T O      MEDIA · CUARTO
   (`herramientas/composiciones.py`): rectángulos por las paredes de la rejilla, de 5 a 8 piezas,
   cada uno de 250 mm como mucho con el borde. Para que la línea se vea limpia y querida, chaflán
   de 0,5–0,8 mm en el canto de la cara de cada pieza (una «V» fina). La trasera se calcula
-  después para que tape las juntas. **Pendiente de que elija una**; el molinillo queda como
+  después para que tape las juntas. Luego pidió verlas **tipo ladrillos o tipo tetris**: `docs/composiciones-2.png`
+  (`herramientas/composiciones2.py`): 3 de ladrillos (7, 10 y 17 piezas, bandas con juntas a
+  tresbolillo) y 2 de tetris diseñadas a mano (8 y 10 piezas; brazos de 2 casillas o más, sin
+  picos). El generador aleatorio de tetris con esa regla casi nunca encuentra solución: mejor a mano.
+  **Pendiente de que elija una**; el molinillo queda como
   alternativa si prefiere las juntas escondidas.
 - Límite que manda: la cama de la A1. Una pieza no puede pasar de 6 casillas + borde en ninguna
   dirección, así que las formas tipo tetris sólo pueden escalonar una casilla si se quedan en 4

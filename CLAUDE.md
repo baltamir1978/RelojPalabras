@@ -68,6 +68,13 @@ M E D I A C U A R T O      MEDIA · CUARTO
   cruza el reloj entero (como ladrillos) y todas van por paredes de la rejilla. La trasera es el
   molinillo al revés: sus juntas caen a una casilla de las del frente y lo atan. Pieza mayor
   225 × 225 mm, con el borde. Diagrama 5; el reparto está en `reparto()` de `herramientas/diagramas.py`.
+- **Juntas a la vista, a propósito** (Bruno, 2-dic-2026): en vez de esconderlas, que formen una
+  composición tipo Mondrian en la cara. 6 propuestas en `docs/composiciones.png`
+  (`herramientas/composiciones.py`): rectángulos por las paredes de la rejilla, de 5 a 8 piezas,
+  cada uno de 250 mm como mucho con el borde. Para que la línea se vea limpia y querida, chaflán
+  de 0,5–0,8 mm en el canto de la cara de cada pieza (una «V» fina). La trasera se calcula
+  después para que tape las juntas. **Pendiente de que elija una**; el molinillo queda como
+  alternativa si prefiere las juntas escondidas.
 - Límite que manda: la cama de la A1. Una pieza no puede pasar de 6 casillas + borde en ninguna
   dirección, así que las formas tipo tetris sólo pueden escalonar una casilla si se quedan en 4
   piezas. Más piezas dan más libertad, pero son más juntas que pegar y alinear y, en el frente,

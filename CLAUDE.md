@@ -14,6 +14,7 @@ va a GitHub (de momento no es un repositorio git).
 |---|---|
 | `datos/Reloj.xlsx` | La matriz original de Bruno (la «O» de A8 en rojo es un error suyo, no significa nada) |
 | `datos/matriz.txt` | La misma matriz en texto: la fuente de verdad para el programa y el diseño |
+| `docs/tipografias.png`, `herramientas/tipografias.py` | Muestras de tipografías para el frente |
 | `herramientas/frases.py` | Qué letras se encienden a cada hora. Sin argumentos comprueba las 144 frases; con `13:47` dibuja la matriz encendida. El programa del reloj tiene que dar lo mismo |
 
 ## La matriz
@@ -85,6 +86,22 @@ La lógica tiene que coincidir con `herramientas/frases.py`.
 **Filamento** (aproximado): algo menos de 1 kg de PLA mate negro, unos 150 g de blanco y un
 poco de natural.
 
+## Compra (opciones vistas en Amazon.es el 2-dic-2026)
+
+| Pieza | Opción | Precio |
+|---|---|---|
+| Tira, opción buena | BTF-LIGHTING SK6812 RGBWW (blanco cálido), 5 m, **60 LEDs/m**, IP30, PCB negro (B079ZW2CTG) | 65,99 € |
+| Tira, opción barata | SK6812 RGBW blanco cálido, 5 m, **30 LEDs/m**, IP30, PCB blanco, vendedor Vrabocry EU, sin opiniones (B0BYCQY7TL) | 28,50 € |
+| AtomS3 Lite | M5Stack oficial (B0D6S1LD1G) | 18,50 € |
+| Sensor de luz | El Unit DLight no está en Amazon.es (tienda de M5Stack o distribuidores); vale un BH1750 GY-302 genérico por I2C en el Grove | — |
+| Fuente | 5 V, 3 A, clavija 5,5 × 2,1 (B0BYS9Y2B6) | 12,95 € |
+| 74AHCT125 | Lote de 10 SN74AHCT125N DIP-14 (B0H8R6WPHH) | 8,99 € |
+
+BTF-LIGHTING no vende en Amazon.es la versión RGBW de 30 LEDs/m. Con la de 60/m irían **2 LEDs
+por celda** (16,7 mm × 2 = 33,3 mm): luz más pareja tras el frente blanco, 220 LEDs y
+el doble de consumo (unos 2 A con 30 letras en blanco a tope; se limita por programa). Pendiente
+de que Bruno elija.
+
 ## Siguientes pasos
 
 1. **Comprar la tira y medirla antes de diseñar**: separación real entre LEDs, ancho (10 o 12 mm,
@@ -93,8 +110,8 @@ poco de natural.
 2. **Muestra de 3 × 3 celdas** con O, A y M, por ejemplo, y con 2, 3 y 4 capas blancas, encendida
    con un trozo de tira, para decidir el grosor blanco, la tipografía y el fondo de la rejilla
    (~22 mm de partida).
-3. Elegir **tipografía** (cualquiera: sans geométrica tipo Futura o Jost, o condensada tipo DIN o
-   Barlow). Letras de unos 20–22 mm de alto en celdas de 33,3 mm.
+3. Elegir **tipografía**: hoja de muestras en `docs/tipografias.png` (11 fuentes, apagado y
+   encendido), generada con `herramientas/tipografias.py`. Letras de unos 20–22 mm de alto en celdas de 33,3 mm.
 4. Diseñar las 8 piezas (paramétrico, para cambiar medidas cuando llegue la tira) y el programa.
 
 ## Estado

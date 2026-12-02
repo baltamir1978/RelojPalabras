@@ -15,6 +15,7 @@ va a GitHub (de momento no es un repositorio git).
 | `datos/Reloj.xlsx` | La matriz original de Bruno (la «O» de A8 en rojo es un error suyo, no significa nada) |
 | `datos/matriz.txt` | La misma matriz en texto: la fuente de verdad para el programa y el diseño |
 | `docs/tipografias.png`, `herramientas/tipografias.py` | Muestras de tipografías para el frente |
+| `docs/diagramas/` | Diagramas de montaje (SVG + PNG), generados con `herramientas/diagramas.py` y `herramientas/png.sh`: se cambian las medidas en el script, nunca a mano. Llevan el aviso «en construcción» hasta que el reloj esté montado y probado |
 | `datos/compra.md` | Lista de la compra con enlaces y precios |
 | `herramientas/frases.py` | Qué letras se encienden a cada hora. Sin argumentos comprueba las 144 frases; con `13:47` dibuja la matriz encendida. El programa del reloj tiene que dar lo mismo |
 
@@ -130,5 +131,10 @@ AliExpress porque va enchufada siempre y allí puede haber copias de Mean Well.
 
 ## Estado
 
+El README dice que es **work in progress** (lo pidió Bruno): quitar el aviso, y el de los
+diagramas, cuando esté montado y funcionando.
+
 - 2-dic-2026: matriz revisada (las 144 frases caben), decisiones de diseño y componentes
   tomadas. Nada comprado ni impreso todavía.
+- 2-dic-2026: repositorio en GitHub, lista de la compra con enlaces (tira de 60 LEDs/m) y
+  5 diagramas de montaje.

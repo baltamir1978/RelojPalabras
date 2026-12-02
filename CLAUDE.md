@@ -97,10 +97,19 @@ poco de natural.
 | Fuente | 5 V, 3 A, clavija 5,5 × 2,1 (B0BYS9Y2B6) | 12,95 € |
 | 74AHCT125 | Lote de 10 SN74AHCT125N DIP-14 (B0H8R6WPHH) | 8,99 € |
 
-BTF-LIGHTING no vende en Amazon.es la versión RGBW de 30 LEDs/m. Con la de 60/m irían **2 LEDs
-por celda** (16,7 mm × 2 = 33,3 mm): luz más pareja tras el frente blanco, 220 LEDs y
-el doble de consumo (unos 2 A con 30 letras en blanco a tope; se limita por programa). Pendiente
-de que Bruno elija.
+**Otras tiendas (2-dic-2026), mucho más baratas:**
+
+| Pieza | Dónde | Precio |
+|---|---|---|
+| Tira BTF SK6812 RGB+WW, 5 m, **30 LEDs/m**, IP30, PCB blanco | AliExpress, BTF-LIGHTING Official Store (4,9★, 5.000+ vendidas; envío desde China, unos 10 días) | 23,79 € |
+| La misma, **60 LEDs/m** | Ídem | 38,19 € |
+| La misma, 30 LEDs/m | btf-lighting.com (precio en dólares, envío gratis desde 100 $) | 24,26 $ |
+| AtomS3 Lite | AliExpress, tienda oficial de M5Stack (1.000+ vendidos) | 8,89 € |
+| Unit Light (BH1750, Grove) | Ídem | 5,89 € |
+
+Con 60 LEDs/m irían **2 LEDs por celda** (16,7 mm × 2 = 33,3 mm): luz más pareja tras el
+frente blanco, 220 LEDs y el doble de consumo (unos 2 A con 30 letras en blanco a tope; se
+limita por programa). Pendiente de que Bruno elija entre 30 y 60/m.
 
 ## Siguientes pasos
 

@@ -183,3 +183,7 @@ diagramas, cuando esté montado y funcionando.
   tomadas. Nada comprado ni impreso todavía.
 - 2-dic-2026: repositorio en GitHub, lista de la compra con enlaces (tira de 60 LEDs/m) y
   5 diagramas de montaje.
+- 2-dic-2026: 11 × 11 con fila de iconos; composiciones del frente con juntas a la vista
+  (Mondrian, ladrillos, tetris) y **por fuera todo blanco**, negro sólo en las paredes interiores.
+  Quedan por decidir, a la espera de Bruno: composición, los 11 iconos, colores de AM/PM,
+  tipografía y mensajes ocultos.

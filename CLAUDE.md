@@ -15,6 +15,7 @@ va a GitHub (de momento no es un repositorio git).
 | `datos/Reloj.xlsx` | La matriz original de Bruno (la «O» de A8 en rojo es un error suyo, no significa nada) |
 | `datos/matriz.txt` | La misma matriz en texto: la fuente de verdad para el programa y el diseño |
 | `docs/tipografias.png`, `herramientas/tipografias.py` | Muestras de tipografías para el frente |
+| `datos/compra.md` | Lista de la compra con enlaces y precios |
 | `herramientas/frases.py` | Qué letras se encienden a cada hora. Sin argumentos comprueba las 144 frases; con `13:47` dibuja la matriz encendida. El programa del reloj tiene que dar lo mismo |
 
 ## La matriz
@@ -43,7 +44,7 @@ M E D I A C U A R T O      MEDIA · CUARTO
 ## Decisiones (2-dic-2026)
 
 **Tamaño y forma**
-- De pared. Tira de 30 LEDs/m → 33,3 mm entre celdas, en horizontal y en vertical.
+- De pared. Tira de 60 LEDs/m (16,7 mm) con **2 LEDs por letra** → celdas de 33,3 mm, en horizontal y en vertical.
 - Rejilla de 366 × 333 mm; con borde de unos 25 mm, unos **416 × 383 mm** y unos 30 mm de fondo.
 
 **Frente: opción B («dead front»), impreso con AMS**
@@ -71,16 +72,16 @@ M E D I A C U A R T O      MEDIA · CUARTO
 
 | Pieza | Detalle |
 |---|---|
-| Tira SK6812 **RGBW** | 30 LEDs/m, 5 V, IP30, rollo de 5 m (hacen falta 3,7 m). RGBW por el blanco de verdad (con RGB el blanco sale azulado). Blanco cálido (WW, unos 3000 K) propuesto; el neutro (NW) es la alternativa |
+| Tira SK6812 **RGBW** de BTF-LIGHTING | **60 LEDs/m** (decidido el 2-dic-2026: 2 LEDs por letra, luz más pareja tras el frente blanco), 5 V, IP30, **PCB blanco**, rollo de 5 m (hacen falta 220 LEDs, 3,7 m). RGBW por el blanco de verdad (con RGB el blanco sale azulado). Blanco cálido (RGB WW, unos 3000 K) |
 | M5Stack **AtomS3 Lite** | ESP32-S3. Mejor que el Atom Lite (ESP32 más antiguo) |
 | M5Stack **Unit DLight** (BH1750) | En el Grove; brillo automático. Asoma por un agujerito del frente o del borde |
-| Fuente de 5 V y 3 A + clavija redonda de panel (5,5 × 2,1 mm) | Una sola entrada: tira (alimentada por las dos puntas) y Atom por su pin de 5 V. 30 letras en blanco son ~1 A |
+| Fuente **Mean Well GST25E05-P1J** (5 V, 4 A) + clavija de panel (5,5 × 2,1 mm) | Una sola entrada: tira (alimentada por las dos puntas) y Atom por su pin de 5 V. 30 letras en blanco cálido son ~1,2 A; con los cuatro canales a tope pasarían de 4 A: el programa limita el brillo |
 | Condensador de 1000 µF / 10 V | A la entrada de la tira |
 | 74AHCT125 + 330 Ω | Paso de 3,3 a 5 V de los datos. **Probar primero sin él**; ponerlo si hay fallos |
 | Sin RTC | Con wifi el ESP32 se pone en hora solo; se añadiría un Unit RTC si fuera a vivir sin red |
 
 **Montaje de la tira** (decidido el 2-dic-2026)
-- 10 tramos horizontales (11 LEDs con 30/m o 22 con 60/m), en la cara interior de la trasera,
+- 10 tramos horizontales de 22 LEDs, en la cara interior de la trasera,
   con los LEDs hacia el frente. Cada tramo va en un **canal** de 0,5–1 mm con **pestañas impresas**
   cada pocos centímetros (el adhesivo sobre PLA no basta con el tiempo). Las paredes verticales de
   la rejilla llevan abajo una muesca (ancho de tira + 1 mm, unos 3 mm de alto) para que pase la tira.
@@ -108,30 +109,12 @@ La lógica tiene que coincidir con `herramientas/frases.py`.
 **Filamento** (aproximado): algo menos de 1 kg de PLA mate negro, unos 150 g de blanco y un
 poco de natural.
 
-## Compra (opciones vistas en Amazon.es el 2-dic-2026)
+## Compra
 
-| Pieza | Opción | Precio |
-|---|---|---|
-| Tira, opción buena | BTF-LIGHTING SK6812 RGBWW (blanco cálido), 5 m, **60 LEDs/m**, IP30, PCB negro (B079ZW2CTG) | 65,99 € |
-| Tira, opción barata | SK6812 RGBW blanco cálido, 5 m, **30 LEDs/m**, IP30, PCB blanco, vendedor Vrabocry EU, sin opiniones (B0BYCQY7TL) | 28,50 € |
-| AtomS3 Lite | M5Stack oficial (B0D6S1LD1G) | 18,50 € |
-| Sensor de luz | El Unit DLight no está en Amazon.es (tienda de M5Stack o distribuidores); vale un BH1750 GY-302 genérico por I2C en el Grove | — |
-| Fuente | 5 V, 3 A, clavija 5,5 × 2,1 (B0BYS9Y2B6) | 12,95 € |
-| 74AHCT125 | Lote de 10 SN74AHCT125N DIP-14 (B0H8R6WPHH) | 8,99 € |
-
-**Otras tiendas (2-dic-2026), mucho más baratas:**
-
-| Pieza | Dónde | Precio |
-|---|---|---|
-| Tira BTF SK6812 RGB+WW, 5 m, **30 LEDs/m**, IP30, PCB blanco | AliExpress, BTF-LIGHTING Official Store (4,9★, 5.000+ vendidas; envío desde China, unos 10 días) | 23,79 € |
-| La misma, **60 LEDs/m** | Ídem | 38,19 € |
-| La misma, 30 LEDs/m | btf-lighting.com (precio en dólares, envío gratis desde 100 $) | 24,26 $ |
-| AtomS3 Lite | AliExpress, tienda oficial de M5Stack (1.000+ vendidos) | 8,89 € |
-| Unit Light (BH1750, Grove) | Ídem | 5,89 € |
-
-Con 60 LEDs/m irían **2 LEDs por celda** (16,7 mm × 2 = 33,3 mm): luz más pareja tras el
-frente blanco, 220 LEDs y el doble de consumo (unos 2 A con 30 letras en blanco a tope; se
-limita por programa). Pendiente de que Bruno elija entre 30 y 60/m.
+Lista completa con enlaces (casi todo en AliExpress, la fuente en Amazon) en `datos/compra.md`:
+unos 96 € en total. Se miraron Amazon.es, AliExpress y btf-lighting.com; en AliExpress, las
+tiendas oficiales de BTF y M5Stack salían a la mitad que en Amazon. La fuente no se compra en
+AliExpress porque va enchufada siempre y allí puede haber copias de Mean Well.
 
 ## Siguientes pasos
 

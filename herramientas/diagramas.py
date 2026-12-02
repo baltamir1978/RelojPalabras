@@ -343,48 +343,102 @@ def corte():
     s.save("4-corte")
 
 
+def reparto(trasera):
+    """Pieza de cada casilla (fila, columna) en el despiece en molinillo.
+
+    Cuatro rectángulos de 6 × 5 y 5 × 6 casillas giran alrededor de la casilla central, que se
+    queda una de ellas. Así ninguna junta cruza el reloj de lado a lado (se reparten como los
+    ladrillos de una pared) y cada pieza cabe en la cama: 6 casillas + borde = 225 mm.
+    La trasera es el molinillo al revés, de modo que sus juntas caen a una casilla de las del
+    frente y cada pieza de la trasera tapa juntas del frente.
+    """
+    g = [[None] * COLS for _ in range(FILAS)]
+    for f in range(FILAS):
+        for c in range(COLS):
+            if not trasera:
+                if f <= 4 and c <= 5: p = "A"
+                elif f <= 5 and c >= 6: p = "B"
+                elif f >= 6 and c >= 5: p = "C"
+                elif f >= 5 and c <= 4: p = "D"
+                else: p = "A"            # la casilla central
+            else:
+                if f <= 5 and c <= 4: p = "E"
+                elif f <= 4 and c >= 5: p = "F"
+                elif f >= 5 and c >= 6: p = "G"
+                elif f >= 6 and c <= 5: p = "H"
+                else: p = "F"
+            g[f][c] = p
+    return g
+
+
+def medidas(g, pieza):
+    fs = [f for f in range(FILAS) for c in range(COLS) if g[f][c] == pieza]
+    cs = [c for f in range(FILAS) for c in range(COLS) if g[f][c] == pieza]
+    w = (max(cs) - min(cs) + 1) * PASO + BORDE * ((min(cs) == 0) + (max(cs) == COLS - 1))
+    h = (max(fs) - min(fs) + 1) * PASO + BORDE * ((min(fs) == 0) + (max(fs) == FILAS - 1))
+    return w, h, sum(fs) / len(fs), sum(cs) / len(cs)
+
+
 def despiece():
-    s = Svg(1500, 940, "5 · Despiece para la Bambu Lab A1 (cama de 256 × 256 mm)")
+    s = Svg(1500, 960, "5 · Despiece en molinillo (cama de la A1: 256 × 256 mm)")
     k = 1.55
-    for idx, (titulo, cx, cy) in enumerate((("Frente + rejilla (4 piezas, se pegan entre sí)",
-                                             6, 5),
-                                            ("Trasera (4 piezas, se pegan entre sí)", 5, 6))):
-        ox = 60 + idx * 730
-        oy = 130
+    tonos = {"A": "#fde2e2", "B": "#fff1cc", "C": "#dff3e4", "D": "#dde9fb",
+             "E": "#fde2e2", "F": "#fff1cc", "G": "#dff3e4", "H": "#dde9fb"}
+    for idx, (titulo, tras) in enumerate((("Frente + rejilla: 4 piezas que se pegan entre sí",
+                                          False),
+                                         ("Trasera: el molinillo al revés", True))):
+        g = reparto(tras)
+        ox, oy = 60 + idx * 730, 130
         s.text(ox, oy - 15, titulo, size=19, weight="bold")
         W, H = ANCHO * k, ALTO * k
-        s.rect(ox, oy, W, H, fill="#fafafa", stroke=NEGRO, sw=2)
-        # cuadrícula de celdas
-        for c in range(COLS + 1):
-            x = ox + (BORDE + c * PASO) * k
-            s.line([(x, oy + BORDE * k), (x, oy + H - BORDE * k)], "#d0d0d0", 1)
-        for f in range(FILAS + 1):
-            y = oy + (BORDE + f * PASO) * k
-            s.line([(ox + BORDE * k, y), (ox + W - BORDE * k, y)], "#d0d0d0", 1)
-        xc = BORDE + cx * PASO
-        yc = BORDE + cy * PASO
-        color = ROJO if idx == 0 else AZUL
-        s.line([(ox + xc * k, oy - 4), (ox + xc * k, oy + H + 4)], color, 4, dash="12,6")
-        s.line([(ox - 4, oy + yc * k), (ox + W + 4, oy + yc * k)], color, 4, dash="12,6")
-        # medidas de cada pieza
-        for (x1, x2) in ((0, xc), (xc, ANCHO)):
-            for (y1, y2) in ((0, yc), (yc, ALTO)):
-                s.text(ox + (x1 + x2) / 2 * k, oy + (y1 + y2) / 2 * k + 6,
-                       f"{x2 - x1:.0f} × {y2 - y1:.0f} mm", size=16, weight="bold",
-                       anchor="middle", fill=color)
-        s.text(ox + W / 2, oy + H + 34, f"total {ANCHO:.0f} × {ALTO:.0f} mm", size=15,
-               anchor="middle", fill="#444")
-        if idx == 1:
-            # juntas del frente, en gris, para ver que se cruzan
-            xf, yf = BORDE + 6 * PASO, BORDE + 5 * PASO
-            s.line([(ox + xf * k, oy), (ox + xf * k, oy + H)], ROJO, 2, dash="4,6")
-            s.line([(ox, oy + yf * k), (ox + W, oy + yf * k)], ROJO, 2, dash="4,6")
-    s.text(60, 850, "Los cortes del frente (rojo) pasan siempre por una pared de la rejilla, para "
-           "que la junta caiga entre letras.", size=15)
-    s.text(60, 876, "Los de la trasera (azul) van por otro sitio: cada pieza de la trasera tapa "
-           "una junta del frente y ata el conjunto.", size=15)
-    s.text(60, 902, "Uniones: agujeros y pasadores de PLA impresos, con pegamento. La trasera se "
-           "une al frente a presión, sin pegamento, para poder abrirlo.", size=15)
+
+        def cx(c):    # borde izquierdo de la columna c, en px; el borde exterior se suma fuera
+            return ox + (BORDE + c * PASO) * k if 0 < c < COLS else (ox if c == 0 else ox + W)
+
+        def cy(f):
+            return oy + (BORDE + f * PASO) * k if 0 < f < FILAS else (oy if f == 0 else oy + H)
+
+        for f in range(FILAS):
+            for c in range(COLS):
+                s.rect(cx(c), cy(f), cx(c + 1) - cx(c), cy(f + 1) - cy(f), fill=tonos[g[f][c]],
+                       stroke="#d6d6d6", sw=0.8)
+        # juntas: donde cambia de pieza
+        color = ROJO if not tras else AZUL
+        for f in range(FILAS):
+            for c in range(COLS - 1):
+                if g[f][c] != g[f][c + 1]:
+                    s.line([(cx(c + 1), cy(f)), (cx(c + 1), cy(f + 1))], color, 4)
+        for f in range(FILAS - 1):
+            for c in range(COLS):
+                if g[f][c] != g[f + 1][c]:
+                    s.line([(cx(c), cy(f + 1)), (cx(c + 1), cy(f + 1))], color, 4)
+        s.rect(ox, oy, W, H, stroke=NEGRO, sw=2.5)
+        if tras:   # juntas del frente encima, finas, para ver que no coinciden
+            gf = reparto(False)
+            for f in range(FILAS):
+                for c in range(COLS - 1):
+                    if gf[f][c] != gf[f][c + 1]:
+                        s.line([(cx(c + 1), cy(f)), (cx(c + 1), cy(f + 1))], ROJO, 1.5, dash="4,4")
+            for f in range(FILAS - 1):
+                for c in range(COLS):
+                    if gf[f][c] != gf[f + 1][c]:
+                        s.line([(cx(c), cy(f + 1)), (cx(c + 1), cy(f + 1))], ROJO, 1.5, dash="4,4")
+        for pz in sorted(set(x for fila in g for x in fila)):
+            w, h, fm, cm = medidas(g, pz)
+            x, y = cx(int(cm)) + PASO * k * (cm % 1 + 0.5), cy(int(fm)) + PASO * k * (fm % 1 + 0.5)
+            s.text(x, y - 4, pz, size=26, weight="bold", anchor="middle", fill=color)
+            s.text(x, y + 20, f"{w:.0f} × {h:.0f} mm", size=14, anchor="middle", fill="#333")
+        s.text(ox + W / 2, oy + H + 30, f"total {ANCHO:.0f} × {ALTO:.0f} mm (la fila de abajo es "
+               "la de iconos)", size=14, anchor="middle", fill="#444")
+    s.text(60, 850, "Ninguna junta cruza el reloj entero: van por las paredes de la rejilla (entre "
+           "letras) y se cortan como los ladrillos de una pared, así no hay una línea débil.",
+           size=15)
+    s.text(60, 876, "La trasera gira al revés: sus juntas (azul) caen a una casilla de las del "
+           "frente (rojo discontinuo), y cada pieza de la trasera tapa juntas del frente.", size=15)
+    s.text(60, 902, "Medidas: el recuadro de cada pieza, con el borde exterior incluido; todas "
+           "caben en la cama. Uniones: pasadores de PLA y pegamento.", size=15)
+    s.text(60, 928, "La trasera se une al frente a presión, sin pegamento, para poder abrirlo.",
+           size=15)
     s.save("5-despiece")
 
 

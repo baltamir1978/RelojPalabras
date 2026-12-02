@@ -62,11 +62,16 @@ M E D I A C U A R T O      MEDIA · CUARTO
 - Se descartaron: A (letras blancas sobre negro) y C (letras caladas con papel vegetal).
 
 **Despiece: 8 piezas, todas impresas** (cama de la A1: 256 × 256 mm)
-- 4 de frente + rejilla: corte de 6 + 5 columnas y 5 + 6 filas, **siempre por una pared de la
-  rejilla** para que la junta caiga entre letras. Pieza mayor: 225 × 225 mm.
-- 4 de trasera, **cortadas por otro sitio** (5 + 6 columnas y 6 + 5 filas, una casilla desplazada)
-  para que cada una cruce una junta del frente y ate el conjunto. Llevan las tiras pegadas,
-  bocallaves para colgar, el hueco del AtomS3 y la clavija de alimentación. (Diagrama 5.)
+- **Despiece en molinillo** (propuesto el 2-dic-2026, tras decir Bruno que no hace falta ceñirse a
+  4 piezas rectas y que pueden ser «estilo tetris»): el frente en 4 piezas, rectángulos de 6 × 5 y
+  5 × 6 casillas que giran alrededor de la casilla central (que se queda la pieza A). Ninguna junta
+  cruza el reloj entero (como ladrillos) y todas van por paredes de la rejilla. La trasera es el
+  molinillo al revés: sus juntas caen a una casilla de las del frente y lo atan. Pieza mayor
+  225 × 225 mm, con el borde. Diagrama 5; el reparto está en `reparto()` de `herramientas/diagramas.py`.
+- Límite que manda: la cama de la A1. Una pieza no puede pasar de 6 casillas + borde en ninguna
+  dirección, así que las formas tipo tetris sólo pueden escalonar una casilla si se quedan en 4
+  piezas. Más piezas dan más libertad, pero son más juntas que pegar y alinear y, en el frente,
+  más purgas del AMS.
 - **Uniones: todo en 3D, sin metal** (lo pidió Bruno). Agujeros y pasadores de PLA impresos
   que luego se pegan.
 - **La trasera se puede quitar** (decidido el 2-dic-2026): las 4 piezas del frente se pegan

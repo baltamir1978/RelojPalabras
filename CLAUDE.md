@@ -1,0 +1,103 @@
+# RelojPalabras
+
+Reloj de pared que da la hora en español encendiendo letras de una matriz de 11 × 10
+(«SON LAS DOS MENOS CUARTO»). Todo impreso en 3D (Bambu Lab A1 con AMS) y con un M5Stack
+AtomS3 Lite. Empezó el 2-dic-2026 a partir de `datos/Reloj.xlsx`, la matriz que hizo Bruno.
+
+No es una app de Android: lo de `~/Proyectos/CLAUDE.md` sobre Gradle, Play o firma no aplica.
+Sí aplica el estilo: español, explicar el porqué y no publicar datos personales si algún día
+va a GitHub (de momento no es un repositorio git).
+
+## Qué hay
+
+| Fichero | Qué es |
+|---|---|
+| `datos/Reloj.xlsx` | La matriz original de Bruno (la «O» de A8 en rojo es un error suyo, no significa nada) |
+| `datos/matriz.txt` | La misma matriz en texto: la fuente de verdad para el programa y el diseño |
+| `herramientas/frases.py` | Qué letras se encienden a cada hora. Sin argumentos comprueba las 144 frases; con `13:47` dibuja la matriz encendida. El programa del reloj tiene que dar lo mismo |
+
+## La matriz
+
+```
+E S O N e L A S U N A      ES / SON · LA / LAS · UNA
+D O S i T R E S o A M      DOS · TRES · AM
+C U A T R O C I N C O      CUATRO · CINCO
+S E I S a S I E T E n      SEIS · SIETE
+O C H O N U E V E P M      OCHO · NUEVE · PM
+l a D I E Z s O N C E      DIEZ · ONCE
+D O C E l Y M E N O S      DOCE · Y · MENOS
+o V E I N T E D I E Z      VEINTE · DIEZ (minutos)
+V E I N T I C I N C O      VEINTICINCO / CINCO (minutos)
+M E D I A C U A R T O      MEDIA · CUARTO
+```
+
+- 110 letras; **10 de relleno** (minúsculas) que no se encienden nunca, pero llevan LED
+  igual para que la tira sea un zigzag continuo de 110.
+- Precisión de 5 minutos, redondeando hacia abajo. **Sin los 4 puntos de minutos** (Bruno no
+  los quiere).
+- Desde el minuto 35 se cuenta hacia la hora siguiente. AM/PM es un indicador y sale de la
+  hora real (a las 11:40, «las doce menos veinte» y AM).
+- Como mucho se encienden 30 letras («SON LAS DOCE MENOS VEINTICINCO» + PM).
+
+## Decisiones (2-dic-2026)
+
+**Tamaño y forma**
+- De pared. Tira de 30 LEDs/m → 33,3 mm entre celdas, en horizontal y en vertical.
+- Rejilla de 366 × 333 mm; con borde de unos 25 mm, unos **416 × 383 mm** y unos 30 mm de fondo.
+
+**Frente: opción B («dead front»), impreso con AMS**
+- Boca abajo, de unos 1,2 mm: 2 a 4 capas blancas seguidas en toda la cara; detrás, negro
+  alrededor de las letras y **PLA natural** dentro de ellas (deja pasar más luz que el blanco).
+- Apagado es una cara blanca donde las letras apenas se adivinan; encendidas aparecen.
+- Como es macizo, **no hace falta fuente stencil**. Los cambios de color son sólo en las primeras
+  capas; la rejilla va entera en negro.
+- Se descartaron: A (letras blancas sobre negro) y C (letras caladas con papel vegetal).
+
+**Despiece: 8 piezas, todas impresas** (cama de la A1: 256 × 256 mm)
+- 4 de frente + rejilla: corte de 6 + 5 columnas y 5 + 5 filas, **siempre por una pared de la
+  rejilla** para que la junta caiga entre letras. Pieza mayor: unos 225 × 192 mm.
+- 4 de trasera, **cortadas por otro sitio** (por ejemplo 5 + 6 columnas y filas desplazadas)
+  para que cada una cruce una junta del frente y ate el conjunto. Llevan las tiras pegadas,
+  bocallaves para colgar, el hueco del AtomS3 y la clavija de alimentación.
+- **Uniones: todo en 3D, sin metal** (lo pidió Bruno). Agujeros y pasadores de PLA impresos
+  que luego se pegan.
+- **La trasera se puede quitar** (decidido el 2-dic-2026): las 4 piezas del frente se pegan
+  entre sí y, aparte, las 4 de la trasera; la trasera se une al frente con pasadores o pestañas
+  a presión impresos, **sin pegamento**, para poder abrirlo si muere un LED o se suelta un
+  cable. Tapa con clip para llegar al AtomS3 sin desmontar la trasera.
+
+**Electrónica**
+
+| Pieza | Detalle |
+|---|---|
+| Tira SK6812 **RGBW** | 30 LEDs/m, 5 V, IP30, rollo de 5 m (hacen falta 3,7 m). RGBW por el blanco de verdad (con RGB el blanco sale azulado). Blanco cálido (WW, unos 3000 K) propuesto; el neutro (NW) es la alternativa |
+| M5Stack **AtomS3 Lite** | ESP32-S3. Mejor que el Atom Lite (ESP32 más antiguo) |
+| M5Stack **Unit DLight** (BH1750) | En el Grove; brillo automático. Asoma por un agujerito del frente o del borde |
+| Fuente de 5 V y 3 A + clavija redonda de panel (5,5 × 2,1 mm) | Una sola entrada: tira (alimentada por las dos puntas) y Atom por su pin de 5 V. 30 letras en blanco son ~1 A |
+| Condensador de 1000 µF / 10 V | A la entrada de la tira |
+| 74AHCT125 + 330 Ω | Paso de 3,3 a 5 V de los datos. **Probar primero sin él**; ponerlo si hay fallos |
+| Sin RTC | Con wifi el ESP32 se pone en hora solo; se añadiría un Unit RTC si fuera a vivir sin red |
+
+**Programa:** ESPHome. **Independiente por ahora**: wifi sólo para la hora (SNTP), sin Home
+Assistant. Conectarlo después a Home Assistant en `plex` es añadir `api:`, sin cambiar nada más.
+La lógica tiene que coincidir con `herramientas/frases.py`.
+
+**Filamento** (aproximado): algo menos de 1 kg de PLA mate negro, unos 150 g de blanco y un
+poco de natural.
+
+## Siguientes pasos
+
+1. **Comprar la tira y medirla antes de diseñar**: separación real entre LEDs, ancho (10 o 12 mm,
+   para el canal) y dónde están las soldaduras de fábrica (suele haber una cada 50 cm y ahí se
+   descuadra la separación). Las 10 filas de 11 LEDs se cortan evitando esas soldaduras.
+2. **Muestra de 3 × 3 celdas** con O, A y M, por ejemplo, y con 2, 3 y 4 capas blancas, encendida
+   con un trozo de tira, para decidir el grosor blanco, la tipografía y el fondo de la rejilla
+   (~22 mm de partida).
+3. Elegir **tipografía** (cualquiera: sans geométrica tipo Futura o Jost, o condensada tipo DIN o
+   Barlow). Letras de unos 20–22 mm de alto en celdas de 33,3 mm.
+4. Diseñar las 8 piezas (paramétrico, para cambiar medidas cuando llegue la tira) y el programa.
+
+## Estado
+
+- 2-dic-2026: matriz revisada (las 144 frases caben), decisiones de diseño y componentes
+  tomadas. Nada comprado ni impreso todavía.

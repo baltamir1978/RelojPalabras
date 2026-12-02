@@ -7,7 +7,7 @@ El filamento (PLA mate negro, blanco y natural) ya lo tiene Bruno.
 
 | # | Qué | Variante a elegir | Precio | Enlace |
 |---|---|---|---|---|
-| 1 | Tira LED SK6812 RGBW, BTF-LIGHTING Official Store | Color de emisión **RGB WW** · **5m 60 IP30** · **Placa blanca** (refleja más luz dentro de la celda) | 38,19 € | https://es.aliexpress.com/item/32476317187.html |
+| 1 | Tira LED SK6812 RGBW, BTF-LIGHTING Official Store | Color de emisión **RGB WW** · **5m 60 IP30** · **Placa blanca** (refleja más luz dentro de la celda). Hacen falta 242 LEDs (11 filas × 22); el rollo trae 300 | 38,19 € | https://es.aliexpress.com/item/32476317187.html |
 | 2 | M5Stack AtomS3 Lite (tienda oficial) | 1 unidad | 8,89 € | https://es.aliexpress.com/item/1005005177952629.html |
 | 3 | M5Stack Unit Light, BH1750 (tienda oficial; trae el cable Grove) | 1 unidad | 5,89 € | https://es.aliexpress.com/item/1005003772544971.html |
 | 4 | SN74AHCT125N, DIP-14 | Lote de 5 | 2,40 € | https://es.aliexpress.com/item/1005007655828920.html |
@@ -31,7 +31,7 @@ La tira, el AtomS3 y el sensor van en tiendas que superan el mínimo; lo pequeñ
 
 La fuente se compra en Amazon y no en AliExpress porque va enchufada día y noche: las Mean Well
 de AliExpress tienen pocas ventas y puede haber copias. Es de 4 A, y no de 3, porque con
-60 LEDs/m se encienden 2 LEDs por letra. En blanco cálido, 30 letras gastan alrededor de 1,2 A,
+60 LEDs/m se encienden 2 LEDs por casilla. En blanco cálido, la hora y 2 iconos gastan alrededor de 1,3 A,
 pero con los cuatro canales a tope pasarían de 4 A. El programa limita el brillo.
 
 **Total: unos 96 €.**

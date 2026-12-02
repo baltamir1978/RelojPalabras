@@ -16,7 +16,7 @@ ICON = [("☀",(255,200,60)),("⛅",None),("☁",None),("☂",None),("⛈",None)
         ("🌑",None),("🌓",None),("🌕",(235,235,255)),("🌗",None)]
 NOMBRES = ["sol","sol y\nnubes","nubes","lluvia","tormenta","nieve","niebla","luna\nnueva","cuarto\ncreciente","llena","cuarto\nmenguante"]
 frase, ampm = palabras(21, 15); lit = set(celdas(frase, ampm))
-B = 40; GAP = 14
+B = 40; GAP = 0   # sin separación: la fila de iconos va al mismo paso que las letras
 W, H = ANCHO*C + 2*B, 11*C + GAP + 2*B
 def panel(enc):
     img = Image.new("RGB", (W, H), (150,146,140) if enc else (246,244,239))
@@ -25,7 +25,9 @@ def panel(enc):
     for i,ch in enumerate(PLANA):
         x,y = B+(i%ANCHO+.5)*C, B+(i//ANCHO+.5)*C
         (d_on if enc and i in lit else d_off).text((x,y),ch,font=letra,fill=255,anchor="mm")
-        if enc and i in lit: dc.text((x,y),ch,font=letra,fill=(255,236,205),anchor="mm")
+        if enc and i in lit:
+            ampm_c = i in (PLANA.find("AM"), PLANA.find("AM")+1, PLANA.find("PM"), PLANA.find("PM")+1)
+            dc.text((x,y),ch,font=letra,fill=(150,190,255) if ampm_c else (255,236,205),anchor="mm")
     y = B + 10*C + GAP + C/2
     for k,(g,c) in enumerate(ICON):
         x = B+(k+.5)*C
@@ -48,13 +50,12 @@ def panel(enc):
         img.paste((255,196,120), mask=halo.point(lambda v:min(255,v*1.2)))
         img.paste(col, mask=m_on)
     # raya separadora apenas marcada
-    ImageDraw.Draw(img).line([(B, B+10*C+GAP/2),(W-B, B+10*C+GAP/2)], fill=(210,206,198) if not enc else (130,126,120), width=2)
     return img
 pad=24; t=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",20)
 hoja = Image.new("RGB",(2*W+3*pad, H+2*pad+120),(40,40,44)); d=ImageDraw.Draw(hoja)
 hoja.paste(panel(False),(pad,pad+30)); hoja.paste(panel(True),(2*pad+W,pad+30))
 d.text((pad,pad),"Apagado, de día",font=t,fill=(235,235,235))
-d.text((2*pad+W,pad),"Encendido: «son las nueve y cuarto PM», cielo despejado y luna llena",font=t,fill=(235,235,235))
+d.text((2*pad+W,pad),"Encendido: «son las nueve y cuarto PM», despejado, luna llena, PM en azul",font=t,fill=(235,235,235))
 s=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",15)
 for k,n in enumerate(NOMBRES):
     d.multiline_text((pad+B+(k+.5)*C, pad+30+H+8), n, font=s, fill=(200,200,200), anchor="ma", align="center")

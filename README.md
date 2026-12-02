@@ -5,15 +5,17 @@
 > cambiarán cuando llegue la tira de LEDs y se imprima una muestra. No lo uses como guía
 > definitiva todavía.
 
-Reloj de pared que da la hora en palabras: una matriz de 11 × 10 letras que se encienden para
+Reloj de pared que da la hora en palabras: una rejilla de 11 × 11 casillas (10 filas de letras y una de iconos) que se encienden para
 formar frases como «SON LAS DOS MENOS CUARTO».
 
-- Unos 42 × 38 cm y 3 cm de fondo, **impreso entero en 3D** (Bambu Lab A1 con AMS), uniones
+- Unos 42 × 42 cm y 3 cm de fondo, **impreso entero en 3D** (Bambu Lab A1 con AMS), uniones
   incluidas: pasadores de PLA.
 - Frente blanco liso: las letras apenas se adivinan hasta que se encienden.
-- Tira de LEDs SK6812 RGBW (60 LEDs/m, 2 por letra) y un **M5Stack AtomS3 Lite** con ESPHome;
+- Tira de LEDs SK6812 RGBW (60 LEDs/m, 2 por casilla) y un **M5Stack AtomS3 Lite** con ESPHome;
   se pone en hora solo por wifi. Brillo automático con un sensor de luz.
-- Precisión de 5 minutos, con indicador AM/PM.
+- Precisión de 5 minutos, con indicador AM/PM en su propio color.
+- Debajo de las letras, **una fila de 11 iconos de colores**: el tiempo que hace (el color dice la
+  temperatura) y la fase de la luna. Idea en [`docs/iconos-propuesta.png`](docs/iconos-propuesta.png).
 
 ```
 E S O N e L A S U N A
@@ -26,6 +28,7 @@ D O C E l Y M E N O S
 o V E I N T E D I E Z
 V E I N T I C I N C O
 M E D I A C U A R T O
+☀ ⛅ ☁ ☂ ⛈ ❄ ≋ ○ ◑ ● ◐      ← fila 11: iconos (provisionales)
 ```
 
 (Las minúsculas son relleno: no se encienden nunca.)
@@ -69,6 +72,7 @@ herramientas/png.sh                    # y sus PNG (usa Chrome sin ventana)
 - [x] Matriz revisada: las 144 frases caben
 - [x] Decisiones de diseño y lista de la compra
 - [x] Diagramas de montaje (borrador)
+- [ ] Cerrar los 11 iconos
 - [ ] Comprar y medir la tira
 - [ ] Imprimir una muestra de 3 × 3 celdas (grosor del frente, tipografía, fondo de la rejilla)
 - [ ] Diseñar las 8 piezas

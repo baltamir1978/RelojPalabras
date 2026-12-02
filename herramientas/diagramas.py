@@ -11,7 +11,7 @@ OUT = Path(__file__).resolve().parent.parent / "docs" / "diagramas"
 
 # Medidas del reloj (mm). Cambiarlas aquí cuando se mida la tira.
 PASO = 100 / 3          # 33,3 mm por celda: 2 LEDs de una tira de 60/m
-COLS, FILAS = 11, 10
+COLS, FILAS = 11, 11   # 10 filas de letras + 1 de iconos
 BORDE = 25
 ANCHO = COLS * PASO + 2 * BORDE
 ALTO = FILAS * PASO + 2 * BORDE
@@ -83,7 +83,7 @@ def esquema_general():
     # Bloques
     s.caja(40, 120, 230, 110, "Fuente Mean Well", "GST25E05 · 5 V · 4 A")
     s.caja(360, 120, 200, 110, "Clavija de panel", "DC-022B · 5,5 × 2,1 mm")
-    s.caja(980, 70, 380, 340, "Tira LED (dentro del reloj)", "10 filas × 22 LEDs · SK6812 RGBW",
+    s.caja(980, 70, 380, 340, "Tira LED (dentro del reloj)", "11 filas × 22 LEDs · SK6812 RGBW",
            fill="#fff8ec")
     s.caja(40, 560, 260, 200, "M5Stack AtomS3 Lite", "pines de abajo")
     s.caja(420, 470, 380, 290, "Placa perforada", "3 × 7 cm · junto al AtomS3", fill="#eef6ff")
@@ -218,7 +218,7 @@ def placa():
 
 
 def filas():
-    s = Svg(1500, 1090, "3 · La tira dentro del reloj: filas en zigzag y alimentación por los lados")
+    s = Svg(1500, 1170, "3 · La tira dentro del reloj: filas en zigzag y alimentación por los lados")
     x0, y0, paso_y = 260, 150, 78
     ancho = 900
     leds = 22
@@ -235,6 +235,8 @@ def filas():
         s.text(x0 + ancho / 2 + (90 if derecha else -90), y - 20, "datos", size=12,
                anchor="middle", fill=VERDE)
         s.text(x0 - 150, y + 5, f"fila {f + 1}", size=16, weight="bold")
+        if f == FILAS - 1:
+            s.text(x0 - 150, y + 24, "(iconos)", size=13, fill="#666")
         # entrada y salida
         if f < FILAS - 1:
             xs = x0 + ancho if derecha else x0
@@ -259,12 +261,12 @@ def filas():
     s.text(30, y0 - 80, "DIN fila 1\n(desde la placa)", size=14, fill=VERDE, weight="bold")
     s.text(x0 + ancho + 140, y0 + 5, "los buses vienen\nde la clavija y el\ncondensador "
            "(diagrama 1)", size=14, fill="#444")
-    s.text(x0 + 40, ybot + 24, "la fila 10 termina en su extremo izquierdo", size=13, fill="#666", italic=True)
+    s.text(x0 + ancho - 380, ybot + 24, "la fila 11 termina en su extremo derecho", size=13, fill="#666", italic=True)
 
     yl = ybot + 90
     s.leyenda(260, yl, [(ROJO, "5 V: bus de 20 AWG; derivación a cada fila de 22 AWG", None),
                          (NEGRO, "GND: igual", None),
-                         (VERDE, "datos: 9 puentes cortos de 22 AWG, alternando lados", None)])
+                         (VERDE, "datos: 10 puentes cortos de 22 AWG, alternando lados", None)])
     s.text(900, yl + 5, "Cada fila: 22 LEDs (2 por letra), cortada por sus marcas.", size=15)
     s.text(900, yl + 33, "Las flechas impresas en la tira tienen que seguir el zigzag.", size=15)
     s.text(900, yl + 61, "Sin soldaduras de fábrica dentro de una fila.", size=15)
@@ -342,11 +344,11 @@ def corte():
 
 
 def despiece():
-    s = Svg(1500, 880, "5 · Despiece para la Bambu Lab A1 (cama de 256 × 256 mm)")
+    s = Svg(1500, 940, "5 · Despiece para la Bambu Lab A1 (cama de 256 × 256 mm)")
     k = 1.55
     for idx, (titulo, cx, cy) in enumerate((("Frente + rejilla (4 piezas, se pegan entre sí)",
                                              6, 5),
-                                            ("Trasera (4 piezas, se pegan entre sí)", 5, 4))):
+                                            ("Trasera (4 piezas, se pegan entre sí)", 5, 6))):
         ox = 60 + idx * 730
         oy = 130
         s.text(ox, oy - 15, titulo, size=19, weight="bold")
@@ -377,11 +379,11 @@ def despiece():
             xf, yf = BORDE + 6 * PASO, BORDE + 5 * PASO
             s.line([(ox + xf * k, oy), (ox + xf * k, oy + H)], ROJO, 2, dash="4,6")
             s.line([(ox, oy + yf * k), (ox + W, oy + yf * k)], ROJO, 2, dash="4,6")
-    s.text(60, 780, "Los cortes del frente (rojo) pasan siempre por una pared de la rejilla, para "
+    s.text(60, 850, "Los cortes del frente (rojo) pasan siempre por una pared de la rejilla, para "
            "que la junta caiga entre letras.", size=15)
-    s.text(60, 806, "Los de la trasera (azul) van por otro sitio: cada pieza de la trasera tapa "
+    s.text(60, 876, "Los de la trasera (azul) van por otro sitio: cada pieza de la trasera tapa "
            "una junta del frente y ata el conjunto.", size=15)
-    s.text(60, 832, "Uniones: agujeros y pasadores de PLA impresos, con pegamento. La trasera se "
+    s.text(60, 902, "Uniones: agujeros y pasadores de PLA impresos, con pegamento. La trasera se "
            "une al frente a presión, sin pegamento, para poder abrirlo.", size=15)
     s.save("5-despiece")
 

@@ -41,12 +41,17 @@ M E D I A C U A R T O      MEDIA · CUARTO
 - Desde el minuto 35 se cuenta hacia la hora siguiente. AM/PM es un indicador y sale de la
   hora real (a las 11:40, «las doce menos veinte» y AM).
 - Como mucho se encienden 30 letras («SON LAS DOCE MENOS VEINTICINCO» + PM).
+- **AM y PM, en su propio color** (idea de Bruno), distinto del de la hora, para que no se lean
+  como parte de la frase. Colores por decidir; en la imagen de muestra, PM en azul.
 
 ## Decisiones (2-dic-2026)
 
 **Tamaño y forma**
 - De pared. Tira de 60 LEDs/m (16,7 mm) con **2 LEDs por letra** → celdas de 33,3 mm, en horizontal y en vertical.
-- Rejilla de 366 × 333 mm; con borde de unos 25 mm, unos **416 × 383 mm** y unos 30 mm de fondo.
+- **Rejilla de 11 × 11 casillas, sin separación** (decidido el 2-dic-2026): 10 filas de letras y,
+  debajo, **una fila de 11 iconos** al mismo paso. Lo que es hora y lo que es icono se distingue por
+  el color. 366 × 366 mm de rejilla; con un borde de unos 25 mm, **417 × 417 mm** (cuadrado) y unos
+  30 mm de fondo.
 
 **Frente: opción B («dead front»), impreso con AMS**
 - Boca abajo, de unos 1,2 mm: 2 a 4 capas blancas seguidas en toda la cara; detrás, negro
@@ -57,11 +62,11 @@ M E D I A C U A R T O      MEDIA · CUARTO
 - Se descartaron: A (letras blancas sobre negro) y C (letras caladas con papel vegetal).
 
 **Despiece: 8 piezas, todas impresas** (cama de la A1: 256 × 256 mm)
-- 4 de frente + rejilla: corte de 6 + 5 columnas y 5 + 5 filas, **siempre por una pared de la
-  rejilla** para que la junta caiga entre letras. Pieza mayor: unos 225 × 192 mm.
-- 4 de trasera, **cortadas por otro sitio** (por ejemplo 5 + 6 columnas y filas desplazadas)
+- 4 de frente + rejilla: corte de 6 + 5 columnas y 5 + 6 filas, **siempre por una pared de la
+  rejilla** para que la junta caiga entre letras. Pieza mayor: 225 × 225 mm.
+- 4 de trasera, **cortadas por otro sitio** (5 + 6 columnas y 6 + 5 filas, una casilla desplazada)
   para que cada una cruce una junta del frente y ate el conjunto. Llevan las tiras pegadas,
-  bocallaves para colgar, el hueco del AtomS3 y la clavija de alimentación.
+  bocallaves para colgar, el hueco del AtomS3 y la clavija de alimentación. (Diagrama 5.)
 - **Uniones: todo en 3D, sin metal** (lo pidió Bruno). Agujeros y pasadores de PLA impresos
   que luego se pegan.
 - **La trasera se puede quitar** (decidido el 2-dic-2026): las 4 piezas del frente se pegan
@@ -73,20 +78,20 @@ M E D I A C U A R T O      MEDIA · CUARTO
 
 | Pieza | Detalle |
 |---|---|
-| Tira SK6812 **RGBW** de BTF-LIGHTING | **60 LEDs/m** (decidido el 2-dic-2026: 2 LEDs por letra, luz más pareja tras el frente blanco), 5 V, IP30, **PCB blanco**, rollo de 5 m (hacen falta 220 LEDs, 3,7 m). RGBW por el blanco de verdad (con RGB el blanco sale azulado). Blanco cálido (RGB WW, unos 3000 K) |
+| Tira SK6812 **RGBW** de BTF-LIGHTING | **60 LEDs/m** (decidido el 2-dic-2026: 2 LEDs por letra, luz más pareja tras el frente blanco), 5 V, IP30, **PCB blanco**, rollo de 5 m (hacen falta 242 LEDs —11 filas de 22—, 4 m; sobran 58). RGBW por el blanco de verdad (con RGB el blanco sale azulado). Blanco cálido (RGB WW, unos 3000 K) |
 | M5Stack **AtomS3 Lite** | ESP32-S3. Mejor que el Atom Lite (ESP32 más antiguo) |
 | M5Stack **Unit DLight** (BH1750) | En el Grove; brillo automático. Asoma por un agujerito del frente o del borde |
-| Fuente **Mean Well GST25E05-P1J** (5 V, 4 A) + clavija de panel (5,5 × 2,1 mm) | Una sola entrada: tira (alimentada por las dos puntas) y Atom por su pin de 5 V. 30 letras en blanco cálido son ~1,2 A; con los cuatro canales a tope pasarían de 4 A: el programa limita el brillo |
+| Fuente **Mean Well GST25E05-P1J** (5 V, 4 A) + clavija de panel (5,5 × 2,1 mm) | Una sola entrada: tira (alimentada por las dos puntas) y Atom por su pin de 5 V. la hora (30 letras) y 2 iconos en blanco cálido son ~1,3 A; con los cuatro canales a tope pasarían de 4 A: el programa limita el brillo |
 | Condensador de 1000 µF / 10 V | A la entrada de la tira |
 | 74AHCT125 + 330 Ω | Paso de 3,3 a 5 V de los datos. **Probar primero sin él**; ponerlo si hay fallos |
 | Sin RTC | Con wifi el ESP32 se pone en hora solo; se añadiría un Unit RTC si fuera a vivir sin red |
 
 **Montaje de la tira** (decidido el 2-dic-2026)
-- 10 tramos horizontales de 22 LEDs, en la cara interior de la trasera,
+- 11 tramos horizontales de 22 LEDs (el último, el de los iconos), en la cara interior de la trasera,
   con los LEDs hacia el frente. Cada tramo va en un **canal** de 0,5–1 mm con **pestañas impresas**
   cada pocos centímetros (el adhesivo sobre PLA no basta con el tiempo). Las paredes verticales de
   la rejilla llevan abajo una muesca (ancho de tira + 1 mm, unos 3 mm de alto) para que pase la tira.
-- Datos en **zigzag**: fila 1 de izquierda a derecha, fila 2 al revés…; 9 puentes cortos de datos
+- Datos en **zigzag**: fila 1 de izquierda a derecha, fila 2 al revés…; 10 puentes cortos de datos
   en los bordes. El programa invierte las filas pares.
 - Alimentación aparte: dos **buses** (5 V y GND) por cada lado, en el borde de 25 mm, y cada fila
   conectada por los dos extremos con derivaciones finas. Las pestañas sujetan también los cables
@@ -124,24 +129,15 @@ AliExpress porque va enchufada siempre y allí puede haber copias de Mean Well.
   mensaje **letra a letra** (el orden de la matriz deja de importar). A cambio, casi ningún
   mensaje se lee de golpe en orden (ni «HOLA»). La alternativa es elegir ahora 2 o 3 frases que
   quepan de golpe. Propuesta: lo primero. La hora no cambia en ningún caso.
-- **Iconos de colores** (tiempo, ánimo, casa). Tres sitios posibles: (1) juntar las palabras de cada
-  fila para llevar los huecos a los bordes, pero se pierde la separación entre palabras («SONLAS»);
-  (2) **una columna de 10 iconos** a la derecha o a la izquierda, propuesta: unos 450 mm de ancho,
-  24 LEDs por fila, y las casillas libres siguen para las letras; (3) una fila de 11 iconos abajo.
-  Qué mostrar: el tiempo de Open-Meteo, sin clave y sin Home Assistant (color = temperatura,
-  paraguas si va a llover), la fase de la luna, la calefacción de Netatmo, puertas abiertas, el
-  día de la basura con el color del contenedor, el estado de ánimo, cumpleaños o Navidad, y el
-  wifi caído.
-
-- **Propuesta concreta (2-dic-2026)**, la que más le gusta a Bruno: el tiempo y la luna. La
-  matriz se queda tal cual, con sus espacios, y se añade **una fila de 11 iconos debajo**: sol,
-  sol y nubes, nubes, lluvia, tormenta, nieve y niebla, más 4 fases de la luna. Imagen en
-  `docs/iconos-propuesta.png` (`herramientas/iconos.py`; los iconos del tiempo son de muestra).
-  Queda cuadrado (417 × 416 mm), con 242 LEDs (cabe en un rollo de 300). Un icono del tiempo
-  encendido, con el color según la temperatura (Open-Meteo, ubicación en la configuración del
-  reloj, nunca en GitHub); la fase de la luna se calcula con la fecha. Límites: un color por
-  casilla, iconos gruesos y sencillos de unos 22–25 mm. Pendiente: fila o columna, y los 11 iconos
-  (¿viento en vez de niebla? ¿3 lunas y un termómetro?).
+- **Iconos: decidido el 2-dic-2026** que van en la fila 11 (ver «Tamaño y forma»). Le gustan
+  sobre todo **el tiempo y la luna**. Propuesta de los 11: sol, sol y nubes, nubes, lluvia,
+  tormenta, nieve y niebla, más 4 fases de la luna (`docs/iconos-propuesta.png`, generada con
+  `herramientas/iconos.py`; los iconos del tiempo son de muestra). Un icono del tiempo encendido
+  con el color según la temperatura (Open-Meteo, sin clave; ubicación en la configuración del
+  reloj, nunca en GitHub). La fase de la luna se calcula con la fecha. Límites: un color por
+  casilla, iconos gruesos y sencillos de unos 22–25 mm. **Pendiente: cerrar los 11 iconos**
+  (¿viento en vez de niebla? ¿3 lunas y un termómetro?). Otras ideas para más adelante:
+  calefacción de Netatmo, puertas abiertas, día de la basura, estado de ánimo, wifi caído.
 
 ## Siguientes pasos
 

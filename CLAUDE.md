@@ -117,6 +117,22 @@ unos 96 € en total. Se miraron Amazon.es, AliExpress y btf-lighting.com; en Al
 tiendas oficiales de BTF y M5Stack salían a la mitad que en Amazon. La fuente no se compra en
 AliExpress porque va enchufada siempre y allí puede haber copias de Mean Well.
 
+## Ideas pendientes (Bruno lo está pensando, 2-dic-2026)
+
+- **Mensajes ocultos:** faltan exactamente 9 letras en la matriz (B F G J K Ñ Q W X) y hay 10
+  casillas de relleno. Con las 9 + un símbolo (♥ propuesto), el reloj puede escribir cualquier
+  mensaje **letra a letra** (el orden de la matriz deja de importar). A cambio, casi ningún
+  mensaje se lee de golpe en orden (ni «HOLA»). La alternativa es elegir ahora 2 o 3 frases que
+  quepan de golpe. Propuesta: lo primero. La hora no cambia en ningún caso.
+- **Iconos de colores** (tiempo, ánimo, casa). Tres sitios posibles: (1) juntar las palabras de cada
+  fila para llevar los huecos a los bordes, pero se pierde la separación entre palabras («SONLAS»);
+  (2) **una columna de 10 iconos** a la derecha o a la izquierda, propuesta: unos 450 mm de ancho,
+  24 LEDs por fila, y las casillas libres siguen para las letras; (3) una fila de 11 iconos abajo.
+  Qué mostrar: el tiempo de Open-Meteo, sin clave y sin Home Assistant (color = temperatura,
+  paraguas si va a llover), la fase de la luna, la calefacción de Netatmo, puertas abiertas, el
+  día de la basura con el color del contenedor, el estado de ánimo, cumpleaños o Navidad, y el
+  wifi caído.
+
 ## Siguientes pasos
 
 1. **Comprar la tira y medirla antes de diseñar**: separación real entre LEDs, ancho (10 o 12 mm,

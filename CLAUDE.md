@@ -79,6 +79,28 @@ M E D I A C U A R T O      MEDIA · CUARTO
 | 74AHCT125 + 330 Ω | Paso de 3,3 a 5 V de los datos. **Probar primero sin él**; ponerlo si hay fallos |
 | Sin RTC | Con wifi el ESP32 se pone en hora solo; se añadiría un Unit RTC si fuera a vivir sin red |
 
+**Montaje de la tira** (decidido el 2-dic-2026)
+- 10 tramos horizontales (11 LEDs con 30/m o 22 con 60/m), en la cara interior de la trasera,
+  con los LEDs hacia el frente. Cada tramo va en un **canal** de 0,5–1 mm con **pestañas impresas**
+  cada pocos centímetros (el adhesivo sobre PLA no basta con el tiempo). Las paredes verticales de
+  la rejilla llevan abajo una muesca (ancho de tira + 1 mm, unos 3 mm de alto) para que pase la tira.
+- Datos en **zigzag**: fila 1 de izquierda a derecha, fila 2 al revés…; 9 puentes cortos de datos
+  en los bordes. El programa invierte las filas pares.
+- Alimentación aparte: dos **buses** (5 V y GND) por cada lado, en el borde de 25 mm, y cada fila
+  conectada por los dos extremos con derivaciones finas. Las pestañas sujetan también los cables
+  junto a cada soldadura para que un tirón no arranque el pad.
+- Entre el AtomS3 y la primera fila, el conector JST SM de 3 pines que trae el rollo, para
+  desconectarlo sin desoldar.
+- Bruno tiene soldador y estaño.
+
+**Cables y pequeño material**
+
+| Qué | Cuánto |
+|---|---|
+| Cable de silicona 0,5 mm² (20 AWG) rojo y negro, para los buses | 2 m de cada |
+| Cable de silicona 0,3 mm² (22 AWG), rojo, negro y otro color (datos) | 1,5 m rojo, 1,5 m negro, 1 m de datos |
+| Funda termorretráctil, clavija de panel de 5,5 × 2,1 mm, pines macho de 2,54 mm (para los zócalos del AtomS3), placa perforada de unos 3 × 4 cm | — |
+
 **Programa:** ESPHome. **Independiente por ahora**: wifi sólo para la hora (SNTP), sin Home
 Assistant. Conectarlo después a Home Assistant en `plex` es añadir `api:`, sin cambiar nada más.
 La lógica tiene que coincidir con `herramientas/frases.py`.
